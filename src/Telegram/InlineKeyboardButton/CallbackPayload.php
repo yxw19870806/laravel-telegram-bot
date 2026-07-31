@@ -16,7 +16,7 @@ class CallbackPayload
         return $this->payload;
     }
 
-    public function get(string $key, string $default = null): mixed
+    public function get(string $key, ?string $default = null): mixed
     {
         return data_get($this->payload, $key, $default);
     }

@@ -24,7 +24,7 @@ trait LeadsConversation
      * @param  string|null  $default
      * @return ?ConversationWrapper|mixed
      */
-    protected function conversation(string $key = null, string $default = null)
+    protected function conversation(?string $key = null, ?string $default = null)
     {
         if (! isset($this->conversation)) {
             $this->conversation = new ConversationWrapper($this->getUpdate(), $this->getName());

@@ -25,7 +25,7 @@ trait RemembersCallbackPayload
      * @param string|null $default
      * @return CallbackPayload|null|mixed
      */
-    protected function payload(string $key = null, string $default = null)
+    protected function payload(?string $key = null, ?string $default = null)
     {
         if (! isset($this->payload)) {
             $update = $this->getUpdate();

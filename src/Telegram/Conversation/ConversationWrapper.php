@@ -55,7 +55,7 @@ class ConversationWrapper
         return $this->conversation->notes['vars'] + $this->temporary;
     }
 
-    public function get(string $key, string $default = null): mixed
+    public function get(string $key, ?string $default = null): mixed
     {
         return data_get($this->conversation->notes['vars'], $key)
             ?? data_get($this->temporary, $key, $default);
