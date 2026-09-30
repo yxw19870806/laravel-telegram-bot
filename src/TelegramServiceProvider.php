@@ -59,6 +59,12 @@ class TelegramServiceProvider extends ServiceProvider
         $this->configureTelegramBot();
     }
 
+    /**
+     * bot_* 的表前缀：core 只在首次 enableExternalMySql() 时用它 define 表名常量，
+     * telegram:fetch 断线重连时要按同一前缀把新 PDO 灌回去。
+     */
+    public const MYSQL_TABLE_PREFIX = 'bot_';
+
     protected function configureTelegramBot()
     {
         $token = config('telegram.bot.api_token');
@@ -83,7 +89,7 @@ class TelegramServiceProvider extends ServiceProvider
 
         // Set MySQL Connection
         $connection = app('db')->connection('mysql');
-        $bot->enableExternalMySql($connection->getPdo(), 'bot_');
+        $bot->enableExternalMySql($connection->getPdo(), self::MYSQL_TABLE_PREFIX);
 
         // Register admins
         $this->registerTelegramAdmins($bot);
